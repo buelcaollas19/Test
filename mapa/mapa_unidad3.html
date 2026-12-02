@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mapa Unidad 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#ee93dc; --mint:#a9f2d8; --mintline:#8eeacb; --blue:#a8cdf0; --bluepill:#a6cfe8;
+    --purple:#a98cf2; --purplebox:#b49ff3; --salmon:#f8a99b; --yellow:#f1ef91; --green:#b3f5da;
+    --ink:#1b1b1b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#fff}
+  body{width:1800px;height:1350px;position:relative;overflow:hidden;font-family:'Lexend',sans-serif;color:var(--ink)}
+  b{font-weight:600}
+
+  /* Cajas con borde "a ceras" */
+  .box{position:absolute;isolation:isolate;padding:16px 20px;font-size:16.5px;line-height:1.38;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
+  .box::before{content:"";position:absolute;inset:0;background:var(--bg);filter:url(#rough);z-index:-1;opacity:.92}
+  .box .h{font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px;line-height:1.1;margin-bottom:6px}
+  .box ul{list-style:none;text-align:left}
+  .box li{margin:3px 0;padding-left:16px;position:relative}
+  .box li::before{content:"•";position:absolute;left:2px;font-weight:600}
+
+  .note{position:absolute;width:188px;height:236px;isolation:isolate}
+  .note::after{content:"";position:absolute;left:14px;top:14px;width:100%;height:100%;background:var(--blue);filter:url(#rough);z-index:-2;opacity:.9}
+  .note .box{inset:0;width:100%;height:100%;--bg:var(--yellow);font-size:15px;padding:12px 12px;line-height:1.32}
+  .note .h{font-size:21px}
+  .note .sub{font-style:italic;opacity:.8;margin-bottom:6px;font-size:14px}
+
+  .pill{position:absolute;font-family:'Fredoka',sans-serif;font-weight:500;font-size:42px;padding:6px 26px 8px;border-radius:16px;transform:translateX(-50%);white-space:nowrap}
+
+  #title{position:absolute;top:34px;left:50%;transform:translateX(-50%);display:flex;align-items:center;white-space:nowrap}
+  #title .big{font-family:'Fredoka',sans-serif;font-weight:700;font-size:112px;letter-spacing:1px;position:relative;z-index:2;
+    text-shadow:0 0 0 var(--mintline);-webkit-text-stroke:0;paint-order:stroke fill}
+  #title .big span{-webkit-text-stroke:22px var(--mintline);paint-order:stroke fill}
+  #title .band{position:relative;margin-left:-14px;padding:14px 30px 18px 34px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:64px;z-index:1}
+  #title .band::before{content:"";position:absolute;inset:0;background:var(--pink);filter:url(#rough);z-index:-1}
+
+  #intro{position:absolute;top:178px;left:50%;transform:translateX(-50%);width:620px;text-align:center;font-size:18.5px;line-height:1.4}
+
+  svg.layer{position:absolute;inset:0;width:1800px;height:1350px;pointer-events:none}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="head" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1b1b1b"/>
+    </marker>
+    <marker id="vhead" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L11,6 L1,11" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+</svg>
+
+<!-- ===== TÍTULO ===== -->
+<div id="title">
+  <div class="big"><span>UNIDAD 3</span></div>
+  <div class="band">Seguridad activa</div>
+</div>
+
+<div id="intro">
+  El <b>RIPCI</b> (RD 513/2017) regula la <b>protección activa</b>: detección + control + extinción
+  → evacuar y frenar la propagación. Edificios → <b>CTE-DB SI 4</b> · Industria → <b>RSCIEI Anexo III</b>
+</div>
+
+<!-- ===== PILLS ===== -->
+<div class="pill" style="left:340px;top:318px;background:var(--bluepill)">El fuego</div>
+<div class="pill" style="left:900px;top:282px;background:var(--mint)">Extintores y alarma</div>
+<div class="pill" style="left:1460px;top:318px;background:var(--purple)">Instalaciones</div>
+
+<!-- ===== COLUMNA IZQUIERDA: EL FUEGO ===== -->
+<div class="box" style="--bg:var(--salmon);left:40px;top:404px;width:600px;height:112px">
+  <div><b>Tetraedro del fuego</b>: combustible + comburente (O₂) + calor + reacción en cadena.
+  Si falta uno → <b>no hay fuego</b>. Cada método de extinción quita un elemento.</div>
+</div>
+
+<div class="note" style="left:40px;top:600px"><div class="box">
+  <div class="h">Enfriamiento</div><div class="sub">quita el calor</div>
+  <div><b>Agua</b> (540 cal/g). Cuanto más pulverizada, más eficaz. El CO2 enfría a −73 ºC</div>
+</div></div>
+<div class="note" style="left:246px;top:600px"><div class="box">
+  <div class="h">Sofocación</div><div class="sub">quita el oxígeno</div>
+  <div><b>CO2</b> (el principal), manta ignífuga, arena o una tapa</div>
+</div></div>
+<div class="note" style="left:452px;top:600px"><div class="box">
+  <div class="h">Inhibición</div><div class="sub">corta la reacción en cadena</div>
+  <div><b>Polvo químico</b>. Halones: restringidos (Ejército, Aviación)</div>
+</div></div>
+
+<div class="box" style="--bg:var(--blue);left:40px;top:900px;width:600px;height:150px">
+  <div><b>Eliminar el combustible</b>: cortar su continuidad → cerrar la válvula del gas (el método más seguro).</div>
+  <div style="margin-top:8px"><b>Resumen:</b> agua = enfría · polvo = inhibe · CO2 = sofoca</div>
+</div>
+
+<div class="box" style="--bg:var(--blue);left:40px;top:1082px;width:600px;height:200px">
+  <div><b>Clases de fuego</b>: A sólidos · B líquidos · C gases · D metales · K aceites de cocina</div>
+  <div style="margin-top:8px">Agua → A · Espuma → A y B · <b>Polvo ABC</b> → el más común ·
+  <b>CO2</b> → equipos eléctricos · Acetato de potasio → K · Polvo especial → D</div>
+</div>
+
+<!-- ===== COLUMNA CENTRAL ===== -->
+<div class="box" style="--bg:var(--blue);left:690px;top:372px;width:420px;height:388px">
+  <div class="h">Extintores</div>
+  <div style="margin-bottom:6px">Apagan el <b>conato</b> (fase inicial) gracias a su presión interna</div>
+  <ul>
+    <li>Portátil <b>≤ 20 kg</b> · móvil &gt; 20 kg (con ruedas) · fijo (automático)</li>
+    <li>Presión permanente ≠ adosada</li>
+    <li>Agente: agua, polvo (BC, ABC, D) o CO2 (no necesita gas impulsor)</li>
+    <li>3 etiquetas: características, prueba de presión y mantenimiento</li>
+  </ul>
+</div>
+
+<div class="box" style="--bg:var(--pink);left:690px;top:824px;width:420px;height:372px">
+  <div class="h">Detección y alarma</div>
+  <ul>
+    <li>Detectores de calor, humo y llama, con marcado CE</li>
+    <li>Pulsador: recorrido <b>≤ 25 m</b>, a <b>80–120 cm</b> de altura</li>
+    <li>El <b>ECI</b> indica la zona que se ha activado</li>
+    <li>Las señales de incendio tienen prioridad máxima</li>
+    <li><b>Alumbrado de emergencia</b>: ilumina la salida si falla la luz</li>
+  </ul>
+</div>
+
+<!-- ===== COLUMNA DERECHA: INSTALACIONES ===== -->
+<div class="box" style="--bg:var(--green);left:1160px;top:404px;width:600px;height:112px">
+  <div><b>Red de abastecimiento de agua</b>: fuentes + bombas + tuberías que garantizan caudal y
+  presión durante el tiempo de autonomía. Alimenta hidrantes, BIE y rociadores.</div>
+</div>
+
+<div class="note" style="left:1160px;top:600px"><div class="box">
+  <div class="h">Hidrantes</div><div class="sub">fuera del edificio</div>
+  <div>De columna o arqueta. A <b>&lt; 100 m</b> en ciudad, &lt; 40 m en el resto. <b>≥ 500 l/min</b></div>
+</div></div>
+<div class="note" style="left:1366px;top:600px"><div class="box">
+  <div class="h">BIE</div><div class="sub">boca de incendio equipada</div>
+  <div><b>25 mm</b>: 100 l/min, 1 persona<br><b>45 mm</b>: 200 l/min, ≥ 2 personas<br>Cada ≤ 50 m</div>
+</div></div>
+<div class="note" style="left:1572px;top:600px"><div class="box">
+  <div class="h">Columna seca</div><div class="sub">uso exclusivo bomberos</div>
+  <div>Obligatoria si altura <b>&gt; 24 m</b> (hospital &gt; 15 m). Salidas en plantas pares</div>
+</div></div>
+
+<div class="box" style="--bg:var(--purplebox);left:1160px;top:900px;width:600px;height:150px">
+  <div><b>Sistemas fijos</b>: rociadores, agua nebulizada, espuma, polvo, gases y aerosoles.
+  Polvo y gases → <b>retardo + prealarma</b> para evacuar antes de la descarga. Halón 1301 prohibido (ozono).</div>
+</div>
+
+<div class="box" style="--bg:var(--purplebox);left:1160px;top:1082px;width:600px;height:200px">
+  <div><b>Control de humos y calor</b>: flotabilidad, presión diferencial, ventilación horizontal y extracción.</div>
+  <div style="margin-top:8px"><b>Manta ignífuga</b>: sofoca fuegos pequeños; caduca a los ≤ 20 años.</div>
+</div>
+
+<!-- ===== FLECHAS Y DECORACIÓN ===== -->
+<svg class="layer" viewBox="0 0 1800 1350">
+  <g fill="none" stroke="#1b1b1b" stroke-linecap="round" stroke-linejoin="round">
+    <!-- grandes flechas desde la intro -->
+    <path d="M574 222 C 520 220, 420 226, 345 232 C 338 250, 336 270, 338 300" stroke-width="9" marker-end="url(#vhead)"/>
+    <path d="M1226 222 C 1280 220, 1380 226, 1455 232 C 1462 250, 1464 270, 1462 300" stroke-width="9" marker-end="url(#vhead)"/>
+
+    <!-- flechas rizadas hacia la columna central -->
+    <path d="M664 290 c -6 26, -30 34, -36 58 c -5 22, 20 32, 30 16 c 10 -16, -16 -30, -26 -4 c -6 18, 4 32, 14 48" stroke-width="4" marker-end="url(#head)"/>
+    <path d="M1136 290 c 6 26, 30 34, 36 58 c 5 22, -20 32, -30 16 c -10 -16, 16 -30, 26 -4 c 6 18, -4 32, -14 48" stroke-width="4" marker-end="url(#head)"/>
+
+    <!-- izquierda: corchete y flechas a las notas -->
+    <path d="M340 518 L 340 556" stroke-width="5"/>
+    <path d="M132 560 C 250 554, 430 556, 548 561" stroke-width="5"/>
+    <path d="M134 560 L 134 592" stroke-width="5" marker-end="url(#vhead)"/>
+    <path d="M340 558 L 340 592" stroke-width="5" marker-end="url(#vhead)"/>
+    <path d="M546 561 L 546 592" stroke-width="5" marker-end="url(#vhead)"/>
+
+    <!-- derecha: corchete y flechas a las notas -->
+    <path d="M1460 518 L 1460 556" stroke-width="5"/>
+    <path d="M1252 560 C 1370 554, 1550 556, 1668 561" stroke-width="5"/>
+    <path d="M1254 560 L 1254 592" stroke-width="5" marker-end="url(#vhead)"/>
+    <path d="M1460 558 L 1460 592" stroke-width="5" marker-end="url(#vhead)"/>
+    <path d="M1666 561 L 1666 592" stroke-width="5" marker-end="url(#vhead)"/>
+
+    <!-- garabatos de notas a cajas inferiores (izquierda) -->
+    <path d="M86 852 c 20 -16, 40 0, 30 18 c -8 16, 14 24, 30 16" stroke-width="3.5" marker-end="url(#head)"/>
+    <path d="M352 846 c -14 6, -16 20, -4 22 c 12 2, 10 -14, -2 -10 c -10 4, -8 16, -4 28" stroke-width="3.5" marker-end="url(#head)"/>
+    <path d="M610 846 c -10 18, -30 8, -32 26 c -2 12, -16 14, -24 16" stroke-width="3.5" marker-end="url(#head)"/>
+
+    <!-- garabatos (derecha) -->
+    <path d="M1206 852 c 20 -16, 40 0, 30 18 c -8 16, 14 24, 30 16" stroke-width="3.5" marker-end="url(#head)"/>
+    <path d="M1472 846 c -14 6, -16 20, -4 22 c 12 2, 10 -14, -2 -10 c -10 4, -8 16, -4 28" stroke-width="3.5" marker-end="url(#head)"/>
+    <path d="M1730 846 c -10 18, -30 8, -32 26 c -2 12, -16 14, -24 16" stroke-width="3.5" marker-end="url(#head)"/>
+
+    <!-- columna central: garabato entre cajas -->
+    <path d="M906 768 c -14 6, -16 20, -4 22 c 12 2, 10 -14, -2 -10 c -10 4, -8 16, -4 30" stroke-width="3.5" marker-end="url(#head)"/>
+
+    <!-- flecha de conexión entre bloques: extintores ↔ clases de fuego -->
+  </g>
+
+  <!-- estrellas dibujadas -->
+  <g fill="none" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path transform="translate(70,60)" d="M10 70 L 36 4 L 58 72 L 2 28 L 72 30 Z"/>
+    <path transform="translate(1660,60)" d="M10 70 L 36 4 L 58 72 L 2 28 L 72 30 Z"/>
+    <path transform="translate(1210,420) scale(.0)" d="M10 70 L 36 4 L 58 72 L 2 28 L 72 30 Z"/>
+    <path transform="translate(740,1240) scale(.7)" d="M10 70 L 36 4 L 58 72 L 2 28 L 72 30 Z"/>
+    <!-- destellos -->
+    <path transform="translate(120,306)" d="M22 0 C 24 24, 30 30, 44 36 C 30 42, 24 50, 22 76 C 20 50, 14 42, 0 36 C 14 30, 20 24, 22 0 Z" stroke-width="4"/>
+    <path transform="translate(1690,306)" d="M22 0 C 24 24, 30 30, 44 36 C 30 42, 24 50, 22 76 C 20 50, 14 42, 0 36 C 14 30, 20 24, 22 0 Z" stroke-width="4"/>
+  </g>
+
+  <!-- flores rosas -->
+  <g id="flower">
+    <g transform="translate(300,80)">
+      <ellipse cx="0" cy="-22" rx="16" ry="22" fill="#ee6fd2" transform="rotate(-10)"/>
+      <ellipse cx="0" cy="-22" rx="16" ry="22" fill="#ee6fd2" transform="rotate(62)"/>
+      <ellipse cx="0" cy="-22" rx="16" ry="22" fill="#ee6fd2" transform="rotate(134)"/>
+      <ellipse cx="0" cy="-22" rx="16" ry="22" fill="#ee6fd2" transform="rotate(206)"/>
+      <ellipse cx="0" cy="-22" rx="16" ry="22" fill="#ee6fd2" transform="rotate(278)"/>
+      <circle r="7" fill="#1b1b1b"/>
+    </g>
+  </g>
+  <use href="#flower" transform="translate(1210,0)"/>
+  <use href="#flower" transform="translate(1460,1225) scale(.8) translate(-300,-80) translate(375,100)"/>
+
+  <!-- bombillas -->
+  <g id="bulb" transform="translate(110,200)">
+    <circle cx="40" cy="38" r="36" fill="#ece45f"/>
+    <path d="M22 72 C 4 58, 2 22, 30 8 C 58 -6, 92 14, 86 44 C 84 58, 74 64, 68 76 L 68 88 L 30 88 L 30 76 Z" fill="none" stroke="#1b1b1b" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M30 94 L 68 94 M32 101 L 66 101 M36 108 L 62 108" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M100 6 L 112 -8 M106 30 L 126 30 M96 54 L 112 64 M-14 20 L -32 14 M-10 44 L -28 50" stroke="#1b1b1b" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <use href="#bulb" transform="translate(1480,0)"/>
+
+  <!-- arcoíris -->
+  <g transform="translate(900,1335)" fill="none" stroke-linecap="round">
+    <path d="M-78 0 A 78 78 0 0 1 78 0" stroke="#f3dc6a" stroke-width="16"/>
+    <path d="M-54 0 A 54 54 0 0 1 54 0" stroke="#a8cdf0" stroke-width="18"/>
+    <path d="M-30 0 A 30 30 0 0 1 30 0" stroke="#f2e37c" stroke-width="16"/>
+  </g>
+</svg>
+
+</body>
+</html>
